@@ -1,0 +1,38 @@
+[
+  {
+    "id": "request-001",
+    "url": "https://grafana-ns-team-aem-cm-prd-n24205.corp.ethos13-prod-gbr9.ethos.adobe.net/api/ds/query?ds_type=prometheus&requestId=Q100",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  {
+    "id": "request-002",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer sample-token-12345"
+    },
+    "payload_base64": "eyJ0aXRsZSI6ICJUZXN0IFBvc3QiLCAiYm9keSI6ICJUaGlzIGlzIGEgdGVzdCBwb3N0IGNyZWF0ZWQgYnkgUzMgRGF0YSBQcm9jZXNzb3IiLCAidXNlcklkIjogMX0="
+  },
+  {
+    "id": "request-003",
+    "url": "https://httpbin.org/post",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload_base64": "eyJtZXNzYWdlIjogIlRoaXMgcGF5bG9hZCBoYXMgXCJxdW90ZXNcIiBhbmQgXG5uZXdsaW5lcyBcblx0dGFicyIsICJzcGVjaWFsIjogIlx1MjcxMyBcdTI3MTQifQ=="
+  },
+  {
+    "id": "request-004",
+    "url": "https://httpbin.org/anything",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "text/plain"
+    },
+    "payload_base64": "VGhpcyBpcyBwbGFpbiB0ZXh0IHdpdGggc3BlY2lhbCBjaGFyYWN0ZXJzOiDimIUg4piFIOKYhiDimKQg4piGIOKYhe+4jw=="
+  }
+]

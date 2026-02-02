@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: s3-data-processor
+  namespace: default
+  labels:
+    app: s3-data-processor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: s3-data-processor
+  template:
+    metadata:
+      labels:
+        app: s3-data-processor
+    spec:
+      containers:
+      - name: processor
+        image: s3-data-processor:latest
+        imagePullPolicy: IfNotPresent
+        
+        # Environment variables from ConfigMap
+        envFrom:
+        - configMapRef:
+            name: s3-processor-config
+        
+        # Mount AWS credentials
+        volumeMounts:
+        - name: aws-credentials
+          mountPath: /home/appuser/.aws
+          readOnly: true
+        
+        # Resource limits
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        
+        # Security context
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop:
+            - ALL
+      
+      # Mount AWS credentials from secret
+      volumes:
+      - name: aws-credentials
+        secret:
+          secretName: aws-credentials
+          items:
+          - key: credentials
+            path: credentials
+            mode: 0400
+      
+      # Restart policy
+      restartPolicy: Always

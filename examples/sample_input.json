@@ -1,0 +1,49 @@
+[
+  {
+    "id": "request-001",
+    "url": "https://jsonplaceholder.typicode.com/posts/1",
+    "method": "GET",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  {
+    "id": "request-002",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer sample-token-12345"
+    },
+    "payload": {
+      "title": "Test Post",
+      "body": "This is a test post created by S3 Data Processor",
+      "userId": 1
+    }
+  },
+  {
+    "id": "request-003",
+    "url": "https://httpbin.org/status/404",
+    "method": "GET",
+    "headers": {
+      "User-Agent": "S3-Data-Processor/1.0"
+    }
+  },
+  {
+    "id": "request-004",
+    "url": "https://httpbin.org/delay/2",
+    "method": "GET",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  {
+    "id": "request-005",
+    "url": "https://api.github.com/users/octocat",
+    "method": "GET",
+    "headers": {
+      "Accept": "application/vnd.github.v3+json",
+      "User-Agent": "S3-Data-Processor"
+    }
+  }
+]

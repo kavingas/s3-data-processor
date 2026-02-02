@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  # S3 Data Processor - using real AWS S3
+  s3-processor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: s3-data-processor
+    
+    # Load environment variables from .env file
+    env_file:
+      - .env
+    
+    # Mount AWS credentials from host
+    # volumes:
+    #   - ${HOME}/.aws:/home/appuser/.aws:ro
+    
+    # Restart policy
+    restart: "no"

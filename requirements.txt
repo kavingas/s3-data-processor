@@ -1,0 +1,8 @@
+# AWS SDK for S3 operations
+boto3==1.34.34
+
+# HTTP client for API requests
+requests==2.31.0
+
+# URL parsing and validation (included in Python stdlib, listed for reference)
+# urllib3 is included with requests

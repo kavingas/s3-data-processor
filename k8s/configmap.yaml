@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: s3-processor-config
+  namespace: default
+data:
+  # S3 Configuration
+  S3_BUCKET_NAME: "your-bucket-name"
+  S3_INPUT_PREFIX: "requests/"
+  S3_OUTPUT_PREFIX: "responses/"
+  FILE_EXTENSION: ".json"
+  
+  # Request Configuration
+  REQUEST_TIMEOUT: "30"
+  MAX_RETRIES: "3"
+  
+  # Logging Configuration
+  LOG_LEVEL: "INFO"
+  
+  # Processing Configuration
+  PROCESS_PARALLEL: "false"
